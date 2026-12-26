@@ -1,0 +1,26 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "entries": {
+        "demo": "sample-only A",
+        "test": "sample-only B"
+      },
+      "rotation": {
+        "demo": "rotated sample-only A"
+      }
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "entries": {
+        "demo": "sample-only A",
+        "test": "sample-only B"
+      },
+      "rotation": {
+        "demo": "rotated sample-only A"
+      }
+    }
+  }
+]
