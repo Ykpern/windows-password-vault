@@ -1,0 +1,9 @@
+{
+  "entries": {
+    "demo": "sample-only A",
+    "test": "sample-only B"
+  },
+  "rotation": {
+    "demo": "rotated sample-only A"
+  }
+}
