@@ -8,20 +8,31 @@ The central idea is to separate protection of stored values from reporting on th
 
 The vault wraps Windows DPAPI to protect and recover values under the local security context. Its workflow tests storage and rotation using demonstration entries. The audit uses temporary in-process HMAC fingerprints for comparison and reports only lifecycle states, names and reuse groups, not secret values or the fingerprints.
 
+### Protected storage and rotation audit
+
+The DPAPI round trip and lifecycle comparison are independent. The lifecycle report contains names and states, not stored dummy values or temporary fingerprints.
+
 ```mermaid
 flowchart TD
-    A["Synthetic vault entries"]
-    B["Protect and recover with DPAPI"]
-    C["Audit rotation without plaintext"]
-    D["Verification and lifecycle report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Synthetic vault entries"] --> B["Protect values with Windows DPAPI"]
+    B --> C["Store and recover protected values"]
+    C --> D["Compare recovered entries to originals"]
+    D --> E["Round-trip verification"]
+    A --> F["Generate temporary audit HMAC key"]
+    F --> G["Fingerprint initial values in process"]
+    G --> H{"Next rotation entry?"}
+    H -->|Yes| I{"Existing name?"}
+    I -->|No| J["Record created"]
+    I -->|Yes| K{"Fingerprint unchanged?"}
+    K -->|Yes| L["Record unchanged"]
+    K -->|No| M["Record rotated"]
+    J --> H
+    L --> H
+    M --> H
+    H -->|No| N["Find reuse groups without revealing values"]
+    N --> O["Lifecycle report"]
+    E --> O
 ```
-
-The two branches use the same input. `rotation_audit.py` contributes its own findings to the report assembled by `vault_rotation.py`, so the results can be inspected side by side.
 
 ## Getting started
 
